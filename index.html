@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Political Science — Ultimate Discussion Prep</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0b0e;
+    --bg2: #111318;
+    --bg3: #181c24;
+    --card: #13161d;
+    --border: #1e2330;
+    --accent: #6c63ff;
+    --accent2: #00d4ff;
+    --accent3: #ff6b9d;
+    --gold: #f0c040;
+    --text: #e8eaf0;
+    --text2: #9499b0;
+    --text3: #5c6080;
+    --green: #39d98a;
+    --red: #ff5c5c;
+    --radius: 14px;
+    --shadow: 0 4px 40px rgba(108,99,255,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 260px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 28px 0 40px;
+    z-index: 100;
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-track { background: transparent; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .sidebar-logo {
+    padding: 0 20px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sidebar-logo h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .sidebar-logo p { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 8px 20px 6px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all .2s;
+    cursor: pointer;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: rgba(108,99,255,.08);
+    color: var(--text);
+    border-left-color: var(--accent);
+  }
+  .nav-link .nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    min-width: 18px;
+  }
+
+  .sidebar-controls {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+  }
+
+  .btn-exam {
+    width: 100%;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    border: none;
+    border-radius: var(--radius);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+  }
+  .btn-exam:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-exam.active { background: linear-gradient(135deg, var(--red), #c0392b); }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: 260px;
+    flex: 1;
+    padding: 0 48px 80px;
+    max-width: calc(100% - 260px);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 60px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(108,99,255,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(108,99,255,.12);
+    border: 1px solid rgba(108,99,255,.25);
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 600px;
+    margin-bottom: 28px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .hero-stat .label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* ── SPECIAL SECTIONS ── */
+  .compare-table-wrap, .timeline-wrap, .kz-insights {
+    margin-bottom: 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .section-header .tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: rgba(240,192,64,.12);
+    color: var(--gold);
+    border: 1px solid rgba(240,192,64,.2);
+  }
+
+  /* Compare Table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: var(--bg3);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    border-bottom: 2px solid var(--accent);
+  }
+  .compare-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:hover td { background: rgba(108,99,255,.04); }
+  .compare-table .ideology-name {
+    font-weight: 600;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+  }
+  .ideo-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .tag-left { background: rgba(57,217,138,.12); color: var(--green); }
+  .tag-right { background: rgba(255,92,92,.12); color: var(--red); }
+  .tag-center { background: rgba(0,212,255,.12); color: var(--accent2); }
+  .tag-auth { background: rgba(240,192,64,.12); color: var(--gold); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(108,99,255,.3);
+  }
+  .tl-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .tl-desc { font-size: 13px; color: var(--text2); }
+
+  /* KZ Insights */
+  .kz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .kz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  .kz-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .kz-card .icon { font-size: 24px; margin-bottom: 10px; }
+  .kz-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .kz-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── TOPIC BLOCKS ── */
+  .topics-section { }
+
+  .topic-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .topic-block:hover { border-color: rgba(108,99,255,.4); }
+  .topic-block.open { border-color: rgba(108,99,255,.6); }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+    transition: background .2s;
+  }
+  .topic-header:hover { background: rgba(108,99,255,.05); }
+
+  .topic-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+  }
+  .topic-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(108,99,255,.1);
+    border: 1px solid rgba(108,99,255,.2);
+    border-radius: 6px;
+    padding: 4px 8px;
+    min-width: 36px;
+    text-align: center;
+  }
+  .topic-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .topic-emoji { font-size: 20px; }
+  .topic-chevron {
+    font-size: 18px;
+    color: var(--text3);
+    transition: transform .3s;
+    flex-shrink: 0;
+  }
+  .topic-block.open .topic-chevron { transform: rotate(180deg); }
+
+  .topic-body {
+    display: none;
+    padding: 0 24px 28px;
+    border-top: 1px solid var(--border);
+  }
+  .topic-block.open .topic-body { display: block; }
+
+  /* Content subsections */
+  .subsection {
+    margin-top: 24px;
+  }
+  .subsection-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .definition-box {
+    background: rgba(108,99,255,.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .key-concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .concept-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 12px;
+    color: var(--text2);
+    transition: all .2s;
+    cursor: default;
+  }
+  .concept-pill:hover {
+    background: rgba(108,99,255,.12);
+    border-color: rgba(108,99,255,.4);
+    color: var(--text);
+  }
+  .concept-pill .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .explanation-text { font-size: 14px; color: var(--text2); line-height: 1.75; }
+  .explanation-text strong { color: var(--text); font-weight: 600; }
+
+  .keyword {
+    color: var(--accent2);
+    font-weight: 500;
+    border-bottom: 1px dashed rgba(0,212,255,.4);
+    cursor: help;
+    transition: color .2s;
+    position: relative;
+  }
+  .keyword:hover { color: #fff; }
+
+  .examples-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .example-card {
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .example-card .ex-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ex-global { color: var(--accent2); }
+  .ex-kz { color: var(--green); }
+
+  /* Discussion Questions */
+  .questions-list { display: flex; flex-direction: column; gap: 10px; }
+  .question-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .question-q {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .question-q:hover { background: rgba(108,99,255,.06); }
+  .question-q .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(108,99,255,.1);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .question-a {
+    display: none;
+    padding: 0 16px 14px 36px;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    border-top: 1px dashed var(--border);
+    margin-top: 0;
+    padding-top: 12px;
+  }
+  .question-item.open .question-a { display: block; }
+
+  /* exam mode */
+  body.exam-mode .question-a { display: none !important; }
+  body.exam-mode .topic-body { display: block !important; }
+  body.exam-mode .definition-box,
+  body.exam-mode .explanation-text,
+  body.exam-mode .examples-grid,
+  body.exam-mode .memory-block,
+  body.exam-mode .advanced-box { display: none !important; }
+  body.exam-mode .questions-list { display: flex !important; }
+
+  /* Memory Block */
+  .memory-block {
+    background: linear-gradient(135deg, rgba(108,99,255,.12), rgba(0,212,255,.06));
+    border: 1px solid rgba(108,99,255,.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .memory-block::before {
+    content: '💡';
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    font-size: 22px;
+    opacity: .5;
+  }
+  .memory-block p { font-size: 13px; color: var(--text); line-height: 1.7; }
+  .memory-block strong { color: var(--accent2); }
+
+  /* Advanced Insight */
+  .advanced-box {
+    background: rgba(240,192,64,.05);
+    border: 1px solid rgba(240,192,64,.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    position: relative;
+  }
+  .advanced-box::before {
+    content: '🎓';
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    font-size: 20px;
+  }
+  .advanced-box p { font-size: 13px; color: var(--text2); line-height: 1.75; font-style: italic; }
+  .advanced-box strong { color: var(--gold); font-style: normal; }
+
+  /* Flashcard Mode */
+  .flashcard-section { margin-top: 24px; }
+  .flashcard-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: rgba(0,212,255,.08);
+    border: 1px solid rgba(0,212,255,.2);
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent2);
+    cursor: pointer;
+    transition: all .2s;
+    margin-bottom: 12px;
+  }
+  .flashcard-toggle:hover { background: rgba(0,212,255,.14); }
+  .flashcards { display: none; flex-direction: column; gap: 10px; }
+  .flashcards.visible { display: flex; }
+  .flashcard {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+  }
+  .flashcard:hover { border-color: var(--accent); }
+  .fc-question {
+    font-size: 14px;
+    font-weight: 500;
+    width: 100%;
+  }
+  .fc-answer {
+    display: none;
+    font-size: 13px;
+    color: var(--accent2);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.6;
+  }
+  .flashcard.flipped .fc-answer { display: block; }
+  .flashcard.flipped { border-color: var(--accent); background: rgba(108,99,255,.06); }
+  .fc-hint {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+    transition: opacity .2s;
+  }
+  .flashcard.flipped .fc-hint { opacity: 0; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* Progress bar */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    transform-origin: left;
+    z-index: 9999;
+    transform: scaleX(0);
+    transition: transform .1s;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-260px); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; max-width: 100%; padding: 16px; }
+    .examples-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .topic-block { animation: fadeUp .4s ease both; }
+  .topic-block:nth-child(1) { animation-delay: .05s; }
+  .topic-block:nth-child(2) { animation-delay: .1s; }
+  .topic-block:nth-child(3) { animation-delay: .15s; }
+  .topic-block:nth-child(4) { animation-delay: .2s; }
+  .topic-block:nth-child(5) { animation-delay: .25s; }
+
+  /* Toggle show/hide explanation button */
+  .show-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all .2s;
+    float: right;
+    margin-top: -2px;
+  }
+  .show-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hideable { transition: opacity .25s; }
+  .hideable.hidden { display: none; }
+
+  /* Mobile menu button */
+  #menu-btn {
+    display: none;
+    position: fixed;
+    bottom: 20px; right: 20px;
+    width: 48px; height: 48px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 200;
+    box-shadow: 0 4px 20px rgba(108,99,255,.4);
+  }
+  @media (max-width: 900px) { #menu-btn { display: flex; align-items: center; justify-content: center; } }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h2>🏛 PolSci Prep</h2>
+    <p>University Discussion Toolkit</p>
+  </div>
+  <span class="nav-section-label">Core Concepts</span>
+  <a class="nav-link" href="#topic-1"><span class="nav-num">01</span> Political Ideologies</a>
+  <a class="nav-link" href="#topic-2"><span class="nav-num">02</span> Characteristics & Chronology</a>
+  <a class="nav-link" href="#topic-3"><span class="nav-num">03</span> Types of Ideologies</a>
+  <a class="nav-link" href="#topic-4"><span class="nav-num">04</span> Political Culture</a>
+  <a class="nav-link" href="#topic-5"><span class="nav-num">05</span> Political Socialization</a>
+  <a class="nav-link" href="#topic-6"><span class="nav-num">06</span> Political Consciousness</a>
+  <span class="nav-section-label">Kazakhstan Focus</span>
+  <a class="nav-link" href="#topic-7"><span class="nav-num">07</span> Chauvinism in KZ</a>
+  <a class="nav-link" href="#topic-8"><span class="nav-num">08</span> Xenophobia in KZ</a>
+  <a class="nav-link" href="#topic-9"><span class="nav-num">09</span> KZ Political Culture</a>
+  <a class="nav-link" href="#topic-10"><span class="nav-num">10</span> Ideologies in KZ</a>
+  <a class="nav-link" href="#topic-11"><span class="nav-num">11</span> Gender in KZ Politics</a>
+  <span class="nav-section-label">Study Tools</span>
+  <a class="nav-link" href="#compare-table">📊 Compare Ideologies</a>
+  <a class="nav-link" href="#timeline">⏱ Timeline</a>
+  <a class="nav-link" href="#kz-insights">🇰🇿 KZ Insights</a>
+  <div class="sidebar-controls">
+    <button class="btn-exam" id="examBtn" onclick="toggleExam()">🎯 Exam Mode</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-tag">🎓 University Discussion Prep</div>
+    <h1>Political Science<br><span>Ultimate Study Guide</span></h1>
+    <p>A comprehensive, interactive toolkit covering political ideologies, culture, socialization, and Kazakhstan-specific political dynamics.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">11</div><div class="label">Core Topics</div></div>
+      <div class="hero-stat"><div class="num">33+</div><div class="label">Discussion Questions</div></div>
+      <div class="hero-stat"><div class="num">6</div><div class="label">Study Modes</div></div>
+      <div class="hero-stat"><div class="num">KZ</div><div class="label">Focus Region</div></div>
+    </div>
+  </header>
+
+  <!-- COMPARE TABLE -->
+  <section id="compare-table" class="compare-table-wrap">
+    <div class="section-header">
+      <h2>📊 Ideology Comparison Table</h2>
+      <span class="tag">Reference</span>
+    </div>
+    <div style="overflow-x:auto; border-radius: var(--radius); border: 1px solid var(--border);">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Ideology</th>
+            <th>Spectrum</th>
+            <th>Core Value</th>
+            <th>Role of State</th>
+            <th>Economy</th>
+            <th>Individual vs Collective</th>
+            <th>KZ Relevance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ideology-name">Liberalism</span></td>
+            <td><span class="ideo-tag tag-center">Centre</span></td>
+            <td>Individual freedom</td>
+            <td>Minimal / protective</td>
+            <td>Free market</td>
+            <td>Individual first</td>
+            <td>Emerging civil society discourse</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Conservatism</span></td>
+            <td><span class="ideo-tag tag-right">Right</span></td>
+            <td>Tradition & order</td>
+            <td>Stable, traditional</td>
+            <td>Market with regulation</td>
+            <td>Balance (community-rooted)</td>
+            <td>Strong in older generations</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Socialism</span></td>
+            <td><span class="ideo-tag tag-left">Left</span></td>
+            <td>Social equality</td>
+            <td>Active redistributive</td>
+            <td>Mixed / planned</td>
+            <td>Collective priority</td>
+            <td>Soviet legacy; nostalgia</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Nationalism</span></td>
+            <td><span class="ideo-tag tag-right">Right</span></td>
+            <td>Nation & sovereignty</td>
+            <td>Strong national</td>
+            <td>Protected national</td>
+            <td>Nation over individual</td>
+            <td>Kazakhstanization discourse</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Fascism</span></td>
+            <td><span class="ideo-tag tag-auth">Far-Right</span></td>
+            <td>National supremacy</td>
+            <td>Total state control</td>
+            <td>Corporate-state</td>
+            <td>State over all</td>
+            <td>Extremist fringe rhetoric</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Communism</span></td>
+            <td><span class="ideo-tag tag-left">Far-Left</span></td>
+            <td>Classless society</td>
+            <td>Withers away (theory)</td>
+            <td>State ownership</td>
+            <td>Collective absolute</td>
+            <td>Soviet historical legacy</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Feminism</span></td>
+            <td><span class="ideo-tag tag-left">Left-Centre</span></td>
+            <td>Gender equality</td>
+            <td>Interventionist</td>
+            <td>Pay equity, welfare</td>
+            <td>Group-rights focused</td>
+            <td>Growing women's rights movement</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Anarchism</span></td>
+            <td><span class="ideo-tag tag-left">Far-Left</span></td>
+            <td>No hierarchy</td>
+            <td>Abolish the state</td>
+            <td>Cooperative / voluntary</td>
+            <td>Individual + mutual aid</td>
+            <td>Marginal; theoretical</td>
+          </tr>
+          <tr>
+            <td><span class="ideology-name">Islamism</span></td>
+            <td><span class="ideo-tag tag-auth">Religious-Auth</span></td>
+            <td>Islamic governance</td>
+            <td>Theocratic</td>
+            <td>Islamic economics</td>
+            <td>Ummah (community)</td>
+            <td>Monitored extremism concern</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="timeline-wrap">
+    <div class="section-header">
+      <h2>⏱ Ideology Evolution Timeline</h2>
+      <span class="tag">History</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1215</div>
+        <div class="tl-title">Proto-Liberalism — Magna Carta</div>
+        <div class="tl-desc">First legal limits on monarchical power; seeds of individual rights against the state.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1688–1789</div>
+        <div class="tl-title">Classical Liberalism Emerges</div>
+        <div class="tl-desc">Locke, Rousseau, and the Enlightenment articulate natural rights, social contract, separation of powers.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1789</div>
+        <div class="tl-title">French Revolution — Left/Right Axis Born</div>
+        <div class="tl-desc">The seating arrangement in the National Assembly created the political spectrum we still use today.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1848</div>
+        <div class="tl-title">The Communist Manifesto</div>
+        <div class="tl-desc">Marx & Engels systematize socialism and communism; class struggle becomes a central political concept.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1860s–1900s</div>
+        <div class="tl-title">Rise of Nationalism & Social Democracy</div>
+        <div class="tl-desc">Nation-states consolidate; social democratic parties form to balance capitalism with workers' rights.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1917</div>
+        <div class="tl-title">Bolshevik Revolution</div>
+        <div class="tl-desc">First communist state; deep impact on Central Asia including the Kazakh steppe territories.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1920s–1940s</div>
+        <div class="tl-title">Fascism and Authoritarianism Peak</div>
+        <div class="tl-desc">Mussolini, Hitler, Franco demonstrate ultranationalist ideologies in practice, ending in WWII.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1945–1991</div>
+        <div class="tl-title">Cold War — Ideological Bipolarism</div>
+        <div class="tl-desc">Liberal capitalism vs. Soviet communism; Kazakhstan exists as Kazakh SSR under Soviet ideology.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1991</div>
+        <div class="tl-title">Kazakhstan Independence</div>
+        <div class="tl-desc">New ideological landscape: building national identity, managing pluralism post-Soviet; Nazarbayev's "Kazakhstanism."</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2000s–present</div>
+        <div class="tl-title">Populism, Post-Truth & Digital Politics</div>
+        <div class="tl-desc">Global rise of populism; identity politics intensifies. In KZ: generational shifts, civil protests (2022 Qantar events).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KZ INSIGHTS -->
+  <section id="kz-insights" class="kz-insights">
+    <div class="section-header">
+      <h2>🇰🇿 Kazakhstan-Specific Insights</h2>
+      <span class="tag">Context</span>
+    </div>
+    <div class="kz-grid">
+      <div class="kz-card">
+        <div class="icon">🏗️</div>
+        <h4>Post-Soviet Identity Building</h4>
+        <p>Kazakhstan has navigated building a new national identity while managing 130+ ethnic groups, Soviet institutional legacy, and rapid economic transformation.</p>
+      </div>
+      <div class="kz-card">
+        <div class="icon">⚡</div>
+        <h4>January 2022 (Qantar)</h4>
+        <p>The January protests exposed deep socioeconomic grievances, tested political institutions, and accelerated reforms under President Tokayev's "New Kazakhstan" agenda.</p>
+      </div>
+      <div class="kz-card">
+        <div class="icon">📊</div>
+        <h4>Generational Political Gap</h4>
+        <p>Older citizens (Soviet-era socialized) tend toward paternalist expectations; younger Kazakhs show more civic engagement, digitally-mediated political consciousness.</p>
+      </div>
+      <div class="kz-card">
+        <div class="icon">🌐</div>
+        <h4>Multi-Vector Foreign Policy</h4>
+        <p>KZ balances relationships with Russia, China, and the West — a political balancing act that shapes domestic ideological debates about sovereignty.</p>
+      </div>
+      <div class="kz-card">
+        <div class="icon">👩‍⚖️</div>
+        <h4>Women in Politics</h4>
+        <p>30% gender quota in Parliament (2021). Yet informal patriarchal norms limit real power. Female political leaders remain rare at executive levels.</p>
+      </div>
+      <div class="kz-card">
+        <div class="icon">🗣️</div>
+        <h4>Language Politics</h4>
+        <p>Transition from Russian to Kazakh (Latin script) is both a cultural policy and ideological marker — creating tensions between Kazakh-speaking and Russian-speaking communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ TOPIC BLOCKS ════ -->
+  <div class="section-header" style="margin-bottom:20px">
+    <h2>📚 Topic-by-Topic Breakdown</h2>
+  </div>
+  <div class="topics-section">
+
+    <!-- TOPIC 1 -->
+    <article class="topic-block" id="topic-1">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">01</span>
+          <span class="topic-emoji">💡</span>
+          <span class="topic-title">The Notion of Political Ideologies</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box">A <strong>political ideology</strong> is a coherent, systematized set of beliefs, values, and ideas about the nature of society, governance, and the proper ordering of political life. It provides both a <em>descriptive</em> account of how the world is and a <em>normative</em> vision of how it should be — guiding political action, mobilizing groups, and legitimizing (or delegitimizing) power.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>World-view (Weltanschauung)</span>
+            <span class="concept-pill"><span class="dot"></span>Normative vs. descriptive function</span>
+            <span class="concept-pill"><span class="dot"></span>Political mobilization</span>
+            <span class="concept-pill"><span class="dot"></span>Legitimation of power</span>
+            <span class="concept-pill"><span class="dot"></span>False consciousness (Marx)</span>
+            <span class="concept-pill"><span class="dot"></span>Hegemony (Gramsci)</span>
+            <span class="concept-pill"><span class="dot"></span>End of ideology thesis</span>
+            <span class="concept-pill"><span class="dot"></span>Ideological spectrum</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            Political ideologies emerged as a distinct concept during the <span class="keyword" title="Late 18th-century French philosophical movement">Enlightenment</span>, coined by Antoine Destutt de Tracy in 1796 as the "science of ideas." However, Marx weaponized the term: ideology became <strong>a distortion of reality</strong> that served ruling-class interests by making contingent arrangements appear natural and inevitable.<br><br>
+            Modern political science treats ideology more neutrally: as a cognitive map that simplifies political complexity, provides identity, and motivates collective action. Andrew Heywood identifies ideologies as having three core functions: <strong>explaining</strong> (making sense of the political world), <strong>evaluating</strong> (judging what is good/bad), and <strong>orienting</strong> (guiding political action).<br><br>
+            Crucially, <span class="keyword" title="No ideology is 'natural' — all are constructed">all ideologies are socially constructed</span>. They are products of historical context, class interests, cultural norms, and power relations. No ideology is simply "common sense" — each embeds particular values while marginalizing others.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              The Enlightenment gave rise to liberalism; the Industrial Revolution catalyzed socialism. Both emerged as responses to their historical conditions, showing ideology's context-dependence. Mannheim's "Ideology and Utopia" (1929) remains the classic text on how social position shapes ideological thinking.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan</div>
+              Kazakhstan's post-1991 ruling ideology blended nationalism, pragmatic development-first thinking, and selective liberalism — branded as "Kazakhstanism" or later the "Nurly Zhol" economic path. This shows how ideologies are actively crafted by elites to serve legitimating functions in new states.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Is it possible to be "non-ideological" in politics? Or does every political position imply an ideological framework?
+              </div>
+              <div class="question-a">No political position is truly non-ideological. Claims of pragmatism or technocracy themselves embed liberal assumptions about rationality and efficiency. The "end of ideology" thesis (Bell, 1960) was itself ideological — a Cold War liberal argument. Post-structuralists like Althusser argue we are always already "interpellated" into ideological frameworks. Even political apathy carries ideological implications (acceptance of the status quo).</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                How does Marx's concept of "false consciousness" differ from Gramsci's "hegemony" — and which is more useful for analyzing contemporary politics?
+              </div>
+              <div class="question-a">Marx's false consciousness implies workers are passively deceived; Gramsci's hegemony is more nuanced — ruling class ideas become dominant through active cultural consent, not just deception. Gramsci allows for counter-hegemonic struggle. In contemporary politics, hegemony is more useful: social media algorithms, think tanks, and media ownership shape "common sense" through active cultural work, not simple deception.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                How do digital technologies and social media change the nature of political ideology — fragmenting it or intensifying it?
+              </div>
+              <div class="question-a">Both simultaneously. Filter bubbles and algorithmic curation intensify ideological echo chambers, but also fragment coherent ideological systems into affect-driven "vibes" and identity tribes. The result may be ideological intensity without coherence — strong feelings without systematic belief. This is the basis of "post-truth" politics and explains the rise of populist movements that defy traditional left-right classification.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection flashcard-section">
+          <button class="flashcard-toggle" onclick="toggleFlashcards(this)">🃏 Show Flashcards</button>
+          <div class="flashcards">
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">Who coined the term "ideology" and when?</div><div class="fc-answer">Antoine Destutt de Tracy in 1796 — he meant it as the scientific study of ideas. Marx later transformed it into a critique of ruling-class deception.</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">What are Heywood's three functions of ideology?</div><div class="fc-answer">1) Explain (make sense of political reality), 2) Evaluate (provide criteria for judgment), 3) Orient (guide political action and mobilization).</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">What is Gramsci's "hegemony"?</div><div class="fc-answer">The process by which ruling-class ideas become accepted as "common sense" by subordinate groups through cultural, intellectual, and moral leadership — not just coercion.</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>Ideology = <strong>Cognitive Map + Value System + Action Guide</strong>. It answers: "What is the world like? What should it be? How do we get there?" Remember: <strong>all ideologies serve interests</strong> (even if unconsciously). The Left-Right spectrum comes from the <strong>1789 French Assembly seating</strong>. Gramsci > Marx for understanding modern ideological power.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Political theorist <strong>Slavoj Žižek</strong> argues that ideology functions most powerfully not when people believe in it, but when they act as if they believe in it — what he calls "ideological cynicism." This performative dimension of ideology helps explain why authoritarian systems persist even when citizens privately doubt state narratives. In Kazakhstan, this manifests as public conformity to official nationalist discourses coexisting with private skepticism — a phenomenon social scientists call <strong>"authoritarian resilience through cynical distance."</strong></p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 2 -->
+    <article class="topic-block" id="topic-2">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">02</span>
+          <span class="topic-emoji">📅</span>
+          <span class="topic-title">Characteristics and Chronology of Ideologies</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box">Ideologies share <strong>core structural characteristics</strong>: they are systematic, action-oriented, mass-based, and historically situated. Their <strong>chronological development</strong> follows major social transformations — the Enlightenment, Industrial Revolution, decolonization, and globalization each generating new ideological responses to new conditions of power and inequality.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Systematicity</span>
+            <span class="concept-pill"><span class="dot"></span>Action-orientation</span>
+            <span class="concept-pill"><span class="dot"></span>Historical contingency</span>
+            <span class="concept-pill"><span class="dot"></span>Mass appeal / populism</span>
+            <span class="concept-pill"><span class="dot"></span>First wave (1789–1848)</span>
+            <span class="concept-pill"><span class="dot"></span>Second wave (1848–1945)</span>
+            <span class="concept-pill"><span class="dot"></span>Third wave (1945–1991)</span>
+            <span class="concept-pill"><span class="dot"></span>Post-1991 landscape</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            <strong>Core Characteristics of Ideologies:</strong><br>
+            1. <span class="keyword" title="Internal logical consistency">Systematicity</span> — ideas form a coherent whole, not random opinions<br>
+            2. <strong>Action-orientation</strong> — they don't just describe; they prescribe political action<br>
+            3. <strong>Historical situatedness</strong> — they emerge from and respond to specific historical conditions<br>
+            4. <strong>Mass mobilization capacity</strong> — they can organize large groups around shared beliefs<br>
+            5. <strong>Legitimation function</strong> — they justify existing power or critique it<br><br>
+            <strong>Chronological Waves:</strong><br>
+            • <em>First Wave (post-1789):</em> Liberalism and conservatism as responses to the French Revolution<br>
+            • <em>Second Wave (1848 onward):</em> Socialism, Marxism, nationalism — responses to industrialization<br>
+            • <em>Third Wave (20th century):</em> Fascism, communism, social democracy — responses to WWI, Depression<br>
+            • <em>Post-Cold War:</em> Neoliberalism, environmentalism, feminism, religious fundamentalism, populism
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              The French Revolution (1789) created the left-right spectrum. The 1848 revolutions spread nationalist and socialist ideologies across Europe. WWI's aftermath generated fascism and Soviet communism. The 1960s brought feminism and environmental movements. Post-1991 saw the "Washington Consensus" of neoliberalism as the dominant global ideology.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan</div>
+              Kazakhstan's ideological trajectory: Soviet communism (pre-1991) → state nationalism + developmentalism (1991–2019) → "New Kazakhstan" reformism (post-2022). Each phase reflects changing legitimation needs of the ruling elite — a classic demonstration of how ideologies serve state-building functions.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Why do new ideologies tend to emerge during periods of major social crisis or transformation?
+              </div>
+              <div class="question-a">Social crises break the legitimacy of existing ideological frameworks — they can no longer adequately explain or manage the experienced contradictions. This creates ideological "openings" where new frameworks compete for hegemony. The Great Depression generated Keynesianism and fascism simultaneously; the 2008 financial crisis revived socialist critique and right-wing populism. Crisis = opportunity for ideological innovation and competition.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                Is neoliberalism the dominant ideology of our time, or has it been successfully challenged?
+              </div>
+              <div class="question-a">Neoliberalism remains structurally dominant (market logic pervades institutions) but is ideologically contested. Post-2008, post-COVID, and post-2022 (inflation, energy crisis) have seen serious challenges: Bernie Sanders and Corbynism on the left, nationalist protectionism on the right. Yet alternatives struggle to achieve coherent counter-hegemony. We may be in an interregnum — as Gramsci said: "the old is dying and the new cannot be born."</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                Can an ideology "die"? What happens to societies when a dominant ideology collapses?
+              </div>
+              <div class="question-a">Ideologies rarely die entirely — they transform, fragment, or go underground. Soviet communism "collapsed" institutionally but communist and socialist ideas persist globally. Post-Soviet states like Kazakhstan experienced ideological vacuum, filled by nationalism, Islam, nostalgia, and authoritarian developmentalism. This shows that ideological collapse creates dangerous instability — humans need cognitive frameworks to navigate politics. Nature abhors an ideological vacuum.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>Remember the <strong>4 waves</strong>: <strong>1789</strong> (Liberalism/Conservatism) → <strong>1848</strong> (Socialism/Nationalism) → <strong>1917–1945</strong> (Communism/Fascism) → <strong>Post-1991</strong> (Neoliberalism/Populism/Environmentalism). Key characteristic: ideologies are always <strong>historically embedded responses</strong> to power crises. When crises hit → existing ideology loses legitimacy → ideological competition intensifies.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Political theorist <strong>Karl Mannheim</strong> distinguished between "ideology" (ideas that preserve the status quo) and "utopia" (ideas that challenge it). What's crucial is that <strong>the same idea can be either, depending on historical position</strong>. This relational understanding of ideology explains why liberalism was radical in 1789 but became conservative by 1850 — and why socialism could simultaneously be utopian in Britain and the dominant ideology of the Soviet state. Chronology is not just historical context; it <strong>fundamentally alters the political meaning of ideas.</strong></p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 3 -->
+    <article class="topic-block" id="topic-3">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">03</span>
+          <span class="topic-emoji">🗺️</span>
+          <span class="topic-title">Types of Ideologies</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box">Political ideologies can be classified along multiple axes — the traditional <span class="keyword" title="From French Assembly seating, 1789">left-right spectrum</span>, the libertarian-authoritarian axis (Nolan Chart), or thematically by their core value (freedom, equality, nation, God, nature). Major ideological families include liberalism, conservatism, socialism, nationalism, fascism, anarchism, feminism, environmentalism, and religious ideologies.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Left-Right Spectrum</span>
+            <span class="concept-pill"><span class="dot"></span>Libertarianism</span>
+            <span class="concept-pill"><span class="dot"></span>Authoritarianism</span>
+            <span class="concept-pill"><span class="dot"></span>Classical Liberalism</span>
+            <span class="concept-pill"><span class="dot"></span>Social Democracy</span>
+            <span class="concept-pill"><span class="dot"></span>Conservatism (paleo vs. neo)</span>
+            <span class="concept-pill"><span class="dot"></span>Fascism / Far-Right</span>
+            <span class="concept-pill"><span class="dot"></span>Eco-socialism</span>
+            <span class="concept-pill"><span class="dot"></span>Populism</span>
+            <span class="concept-pill"><span class="dot"></span>Theocracy</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            <strong>The Major Ideological Families:</strong><br><br>
+            🔵 <strong>Liberalism:</strong> Individual liberty, limited government, rule of law, free markets (classical) or welfare state (social liberalism). Core tension: negative freedom (freedom from) vs. positive freedom (freedom to).<br><br>
+            🟤 <strong>Conservatism:</strong> Tradition, organic society, hierarchy, pragmatism over theory. Burke's critique of the French Revolution is foundational. Neoconservatism adds muscular foreign policy and social authoritarianism.<br><br>
+            🔴 <strong>Socialism:</strong> Social ownership, redistribution, equality. Ranges from reformist social democracy (Sweden) to revolutionary Marxism-Leninism.<br><br>
+            🟠 <strong>Nationalism:</strong> Nation as primary political unit. Civic nationalism (citizenship-based) vs. ethnic nationalism (blood/culture based). Can fuse with any other ideology.<br><br>
+            ⚫ <strong>Fascism:</strong> Ultranationalism, authoritarianism, militarism, corporatism, anti-Marxism, mass mobilization through myth and emotion.<br><br>
+            🌿 <strong>Environmentalism/Green Politics:</strong> Ecological sustainability as primary political value; challenges growth paradigm. Links to feminism (ecofeminism) and anarchism.<br><br>
+            🟣 <strong>Feminism:</strong> Gender equality across liberal, socialist, radical, and intersectional strands.<br><br>
+            🕌 <strong>Religious Ideologies:</strong> Islamism, Christian Democracy, Hindu nationalism — theocratic or religiously-inflected governance models.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              Sweden's social democracy (high taxes, universal welfare), USA's classical liberalism (minimal state), China's state capitalism with Confucian characteristics, and Iran's theocratic Islamism all demonstrate how different ideologies create radically different political arrangements from similar material conditions.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan</div>
+              KZ operates under a dominant ideology mixing: developmental state logic (similar to Singapore), Kazakh ethnic nationalism, selective Islamic reference, and formal democratic institutions — creating a hybrid "sovereign democracy" model that resists easy classification on the standard left-right spectrum.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Is the left-right spectrum still useful, or has it been replaced by new axes (e.g., globalism vs. nationalism, libertarian vs. authoritarian)?
+              </div>
+              <div class="question-a">The left-right spectrum has weakened as a predictor of political alignment. The "cultural" or "authoritarian-libertarian" axis increasingly explains voting behavior better than economic left-right positions. Ronald Inglehart's post-materialist values theory predicts this: as economic security rises, cultural values (identity, recognition, autonomy) become primary drivers. In 2024 elections globally, the "national populist" quadrant (economically left, culturally right) has become a major force that breaks the traditional spectrum.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                Is populism an ideology in itself, or a style of politics that can be attached to any ideology?
+              </div>
+              <div class="question-a">The leading academic view (Cas Mudde, Laclau) treats populism as a "thin ideology" — it has a core logic (pure people vs. corrupt elite) but lacks the thick programmatic content of full ideologies. It therefore attaches to host ideologies: left-wing populism (Podemos, Sanders) or right-wing populism (Trump, Orbán). This explains apparent contradictions: populists can be economically protectionist or free market, but always share the anti-establishment, anti-elitist narrative structure.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                Why have environmental/green ideologies struggled to achieve dominant status despite the urgency of the climate crisis?
+              </div>
+              <div class="question-a">Green ideology challenges the growth paradigm that underpins both capitalist and socialist frameworks — making it structurally threatening to existing economic interests. Additionally, its long-term, diffuse benefits conflict with electoral cycles demanding short-term, concentrated benefits. The "materialist" interests of working-class voters (jobs, wages) often conflict with "post-materialist" green concerns — creating a social coalition problem. Gramsci would say: green politics hasn't achieved counter-hegemony because it hasn't adequately addressed economic insecurity.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection flashcard-section">
+          <button class="flashcard-toggle" onclick="toggleFlashcards(this)">🃏 Show Flashcards</button>
+          <div class="flashcards">
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">What is the difference between civic and ethnic nationalism?</div><div class="fc-answer">Civic nationalism: membership in the nation defined by shared political commitment/citizenship (French model). Ethnic nationalism: membership defined by ancestry, language, or culture (German romantic model). Both exist in Kazakhstan's national identity construction.</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">What does Cas Mudde mean by calling populism a "thin ideology"?</div><div class="fc-answer">Populism has a minimal ideological core (virtuous people vs. corrupt elite) but lacks substantive policy content. It "parasitizes" host ideologies (left-wing or right-wing) to fill its programmatic content — hence why it appears across the political spectrum.</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>Map ideologies on TWO axes: <strong>Economic (Left ↔ Right)</strong> and <strong>Political (Libertarian ↔ Authoritarian)</strong>. Core values by ideology: Liberalism=<strong>Freedom</strong>, Socialism=<strong>Equality</strong>, Conservatism=<strong>Tradition</strong>, Nationalism=<strong>Nation</strong>, Fascism=<strong>National Power</strong>, Feminism=<strong>Gender Equality</strong>, Greens=<strong>Ecology</strong>. Populism is a <strong>thin ideology</strong> — needs a host.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Michael Freeden's "morphological analysis" of ideologies proposes that each ideology consists of <strong>core, adjacent, and peripheral concepts</strong> arranged in a specific configuration. Liberalism's core concept is "individual freedom," but how it is configured with adjacent concepts (property rights, democracy, welfare) produces radically different liberal variants. This morphological approach explains why the same label — "liberal" — can describe both Reagan and Rawls. It also shows that ideological change happens when peripheral concepts move to the core — as when nationalism moved from periphery to core in fascism's configuration of conservatism.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 4 -->
+    <article class="topic-block" id="topic-4">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">04</span>
+          <span class="topic-emoji">🌐</span>
+          <span class="topic-title">Political Culture: Types and Orientations</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box"><strong>Political culture</strong> refers to the shared set of beliefs, values, attitudes, and orientations toward the political system and political objects held by members of a society. Almond and Verba's classic typology (1963) identifies three ideal types: <span class="keyword" title="No awareness of political system">parochial</span>, <span class="keyword" title="Passive awareness but no participation">subject</span>, and <span class="keyword" title="Active participatory engagement">participant</span> cultures.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Almond & Verba typology</span>
+            <span class="concept-pill"><span class="dot"></span>Parochial culture</span>
+            <span class="concept-pill"><span class="dot"></span>Subject culture</span>
+            <span class="concept-pill"><span class="dot"></span>Participant culture</span>
+            <span class="concept-pill"><span class="dot"></span>Civic culture</span>
+            <span class="concept-pill"><span class="dot"></span>Cognitive orientation</span>
+            <span class="concept-pill"><span class="dot"></span>Affective orientation</span>
+            <span class="concept-pill"><span class="dot"></span>Evaluative orientation</span>
+            <span class="concept-pill"><span class="dot"></span>Political trust</span>
+            <span class="concept-pill"><span class="dot"></span>Social capital (Putnam)</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            Almond and Verba identified three dimensions of political orientation:<br>
+            1. <strong>Cognitive</strong> — knowledge and awareness of the political system<br>
+            2. <strong>Affective</strong> — emotional feelings toward political objects (loyalty, pride, alienation)<br>
+            3. <strong>Evaluative</strong> — judgments about political performance and legitimacy<br><br>
+            The three cultural types emerge from combinations of these orientations:<br>
+            • <strong>Parochial:</strong> All three orientations near-zero. Traditional societies with no distinction between political and other roles. (Village elder = religious = political authority)<br>
+            • <strong>Subject:</strong> High cognitive awareness of outputs, low sense of participation in inputs. Citizens know the government exists but don't expect to influence it.<br>
+            • <strong>Participant:</strong> Active orientation toward all aspects. Citizens see themselves as active political agents who can and should influence the system.<br><br>
+            Their normative ideal — the <span class="keyword" title="Mix of subject and participant culture, with civic trust">civic culture</span> — mixes participant activism with subject deference, producing stable democracy. Critics (Pateman, Kavanagh) argue this model is culturally biased toward Anglo-American norms and justifies political passivity as "functional."
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              USA/UK demonstrate participant cultures (high civic engagement expectations). Germany post-WWII was classified as subject-participant mix. Italy showed fragmented civic culture with low interpersonal trust. Nordic countries display exceptionally high civic culture — high trust, high participation, high political efficacy — linked to Protestant civic traditions (Putnam's "Making Democracy Work," 1993).
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan</div>
+              KZ exhibits a <strong>subject-parochial hybrid</strong>: citizens are aware of the state (subject) but have limited expectation of political influence (parochial tendency). Post-2022 reforms aim to build participant elements. Traditional tribal (zhuz) structures create parallel parochial loyalty systems operating alongside modern state institutions.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Is Almond and Verba's civic culture model universally applicable, or does it impose Western liberal democratic norms on non-Western societies?
+              </div>
+              <div class="question-a">This is a powerful critical question. Carole Pateman argued the model is ideologically biased: it treats political passivity as functionally necessary for stability, naturalizing the exclusion of the working class from political influence. Postcolonial critics note that the model ranks cultures hierarchically, implying non-Western "parochial" cultures are backward. However, the framework's analytic distinctions (cognitive/affective/evaluative orientations) remain valuable if stripped of their normative ranking. The key is using the framework descriptively, not prescriptively.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                How does declining political trust affect democratic stability, and what causes it?
+              </div>
+              <div class="question-a">Declining trust (documented across OECD countries since 1970s) undermines democratic legitimacy, reduces compliance with laws and public health measures, and fuels populist anti-establishment politics. Causes include: perceived corruption and elite self-dealing, economic inequality (Wilkinson & Pickett: "Spirit Level"), deindustrialization destroying community social capital, and social media amplifying distrust narratives. The paradox: trust declines are most severe in countries that need trust most (complex welfare states), creating governance crises.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                Can political culture be deliberately engineered by governments? What are the ethical implications?
+              </div>
+              <div class="question-a">Governments actively attempt political culture engineering through education, media control, national ceremonies, and symbolic politics. Soviet "New Soviet Man" creation, Chinese "Patriotic Education Campaign," and Kazakhstan's "Ruhani Zhangyru" (Spiritual Revival) all represent deliberate attempts at cultural engineering. Effectiveness is contested: culture is path-dependent and resistant to top-down change. Ethical concerns: engineering participant cultures (civic education) is generally seen as legitimate; manufacturing subject cultures (propaganda) raises serious democratic concerns about manufactured consent.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>3 Types: <strong>Parochial</strong> (no awareness) → <strong>Subject</strong> (aware but passive) → <strong>Participant</strong> (active agent). 3 Orientations: <strong>Cognitive</strong> (know) + <strong>Affective</strong> (feel) + <strong>Evaluative</strong> (judge). Ideal: <strong>Civic Culture</strong> = participant + subject mix. Critical point: model is culturally biased toward Western liberal norms. Kazakhstan = <strong>subject-parochial hybrid.</strong></p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Robert Putnam's distinction between <strong>"bonding" and "bridging" social capital</strong> adds crucial nuance to political culture analysis. Bonding capital (strong ties within homogeneous groups — like Kazakhstan's zhuz tribal networks) can undermine democratic political culture by creating competing loyalties and in-group/out-group dynamics. Bridging capital (weak ties across diverse groups) generates the cross-cutting civic trust that Almond and Verba's civic culture requires. This explains why ethnically heterogeneous societies like Kazakhstan face distinctive challenges in building participant cultures — not because of cultural "backwardness," but because of structural social capital deficits that require deliberate institutional design to overcome.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 5 -->
+    <article class="topic-block" id="topic-5">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">05</span>
+          <span class="topic-emoji">👶</span>
+          <span class="topic-title">Political Socialization</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box"><strong>Political socialization</strong> is the lifelong process through which individuals acquire political values, beliefs, attitudes, and behaviors. It is the mechanism by which political culture is transmitted across generations — from family, school, peers, media, and direct political experience. It produces both <em>system support</em> and <em>political identity</em>.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Primary socialization (family)</span>
+            <span class="concept-pill"><span class="dot"></span>Secondary socialization (school)</span>
+            <span class="concept-pill"><span class="dot"></span>Peer groups</span>
+            <span class="concept-pill"><span class="dot"></span>Mass media</span>
+            <span class="concept-pill"><span class="dot"></span>Religious institutions</span>
+            <span class="concept-pill"><span class="dot"></span>Impressionable years hypothesis</span>
+            <span class="concept-pill"><span class="dot"></span>Re-socialization</span>
+            <span class="concept-pill"><span class="dot"></span>Political identity formation</span>
+            <span class="concept-pill"><span class="dot"></span>Generational cohort effects</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            Political socialization operates through multiple agents:<br><br>
+            1. <strong>Family</strong> — most powerful primary agent. Political party identification, basic trust/distrust in authority, sense of efficacy largely transmitted here. Research shows 60–70% of children adopt parents' party preferences.<br><br>
+            2. <strong>School/Education</strong> — explicit civic education + implicit lessons through authority structures, flag ceremonies, curriculum content. Crucial for state legitimation.<br><br>
+            3. <strong>Peer groups</strong> — increasingly important in adolescence; can reinforce or challenge family-transmitted values.<br><br>
+            4. <strong>Mass media</strong> — in digital age, becomes primary political information source. Social media creates personalized political "information environments."<br><br>
+            5. <strong>Religious institutions</strong> — particularly significant in societies where religion and politics overlap.<br><br>
+            6. <strong>Direct political experience</strong> — protests, elections, war, economic crisis. The <span class="keyword" title="Ages 14-24 when political identities are most malleable">impressionable years hypothesis</span> suggests political attitudes formed in youth are most durable.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              The "Great Depression generation" (Millennials of the 1930s) retained pro-welfare state attitudes for life. "Baby Boomers" shaped by 1960s civil rights movements became more socially liberal. Generation Z, socialized during climate anxiety and social media, shows distinct political patterns — higher climate concern, distrust of institutions, comfort with online activism.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan</div>
+              Three distinct KZ political cohorts: (1) Soviet-socialized elders — paternalistic expectations, state dependence; (2) Independence generation (1991–2005) — caught between Soviet habits and new liberal norms; (3) Post-2010 youth — digitally socialized, higher civic demands, less patient with authoritarianism. January 2022 protests were largely driven by the third cohort.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                In the digital age, has social media replaced family as the primary agent of political socialization for younger generations?
+              </div>
+              <div class="question-a">Evidence suggests social media has become a major supplementary agent but hasn't fully replaced family for primary political value formation. Algorithmic curation means young people are socialized into politically homogeneous online communities, amplifying certain values (climate concern, identity politics) over others (traditional civic duty). The danger: family socialization typically exposed children to complex, contradictory political views; algorithmic socialization may produce more extreme, homogeneous political identities. Studies show YouTube rabbit holes and TikTok political content significantly shape Gen Z's political attitudes in ways parents cannot fully counteract.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                How can authoritarian states use political socialization to maintain legitimacy? What are their limits?
+              </div>
+              <div class="question-a">Authoritarian states deploy socialization through school curricula (patriotic history), state-controlled media, mandatory military service, state-organized youth movements (Soviet Komsomol, Chinese Communist Youth League, Zhas Otan in Kazakhstan), and control of civil society. Effectiveness has limits: contradictions between official narratives and lived experience create cognitive dissonance. Internet access exposes populations to alternative framings. Economic failure discredits developmental legitimation. The Soviet collapse demonstrated that 70 years of intensive socialization cannot override profound system failure — suggesting socialization works within limits but cannot fully substitute for performance legitimacy.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                Is political socialization inherently conservative — reproducing existing power relations — or can it be a force for transformation?
+              </div>
+              <div class="question-a">This is the core tension in socialization theory. Structural-functionalists (Parsons, Easton) see socialization as system-stabilizing: transmitting values that reproduce political culture. Critical theorists (Apple, Freire, Bourdieu) argue schools and media primarily reproduce class-based hegemony. But socialization also contains transformative potential: Freire's "pedagogy of the oppressed" shows how critical consciousness can be cultivated. Historical evidence: civil rights movements, feminist waves, and environmental activism all required re-socialization — generational cohorts abandoning received values. Socialization is typically conservative but never deterministic.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>Agents of Socialization: <strong>Family → School → Peers → Media → Religion → Experience</strong>. Key principle: <strong>Impressionable Years Hypothesis</strong> — attitudes formed ages 14–24 are most durable. Three KZ cohorts: <strong>Soviet</strong> (paternalist) / <strong>Independence</strong> (transitional) / <strong>Digital Youth</strong> (civic demanding). Socialization is usually <strong>reproductive</strong> but can be <strong>transformative</strong>.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>The <strong>"generational replacement" theory</strong> (Inglehart, 1977 onward) predicts that as older, materially insecure cohorts are replaced by younger, materially secure ones, post-materialist values (self-expression, environmental concern, identity rights) automatically increase. This theory explains why democracy and liberalism seemed to inevitably expand — until it collided with the 2008 financial crisis, which resocialized a generation into economic insecurity and produced the nationalist/populist wave. The key insight for Kazakhstan: <strong>rapid economic development socializes post-materialist values in youth, but economic shocks can instantly re-materialize them</strong>, making political stability fragile when linked primarily to economic performance.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 6 -->
+    <article class="topic-block" id="topic-6">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">06</span>
+          <span class="topic-emoji">🧠</span>
+          <span class="topic-title">Political Consciousness</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box"><strong>Political consciousness</strong> refers to an individual's or group's awareness and understanding of their political situation, including recognition of power structures, social inequalities, and one's capacity for political agency. It ranges from basic political awareness to fully developed <span class="keyword" title="Understanding of systemic causes of one's political position">critical consciousness</span> — the ability to perceive and challenge structures of domination.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Class consciousness (Marx)</span>
+            <span class="concept-pill"><span class="dot"></span>Critical consciousness (Freire)</span>
+            <span class="concept-pill"><span class="dot"></span>Political efficacy</span>
+            <span class="concept-pill"><span class="dot"></span>False consciousness</span>
+            <span class="concept-pill"><span class="dot"></span>Political awareness</span>
+            <span class="concept-pill"><span class="dot"></span>Subaltern consciousness</span>
+            <span class="concept-pill"><span class="dot"></span>Intersectionality</span>
+            <span class="concept-pill"><span class="dot"></span>Conscientization</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            Political consciousness has several dimensions:<br><br>
+            <strong>Internal efficacy:</strong> Belief in one's own political competence — "I can understand politics." Research consistently shows this correlates with education, income, and civic engagement.<br><br>
+            <strong>External efficacy:</strong> Belief that the political system is responsive — "My participation makes a difference." This is systematically lower in authoritarian or highly unequal systems.<br><br>
+            <strong>Class consciousness (Marx):</strong> The recognition by workers of their shared class interests and opposition to capitalist interests — the transformation from "class in itself" to "class for itself." False consciousness is its opposite.<br><br>
+            <strong>Critical consciousness (Freire):</strong> The ability to perceive social, political, and economic contradictions — and to take action against the oppressive elements of reality. Developed through dialogue and "problem-posing education" rather than "banking education."<br><br>
+            In post-Soviet contexts, <span class="keyword" title="Passive acceptance of political arrangements as natural">low political consciousness</span> often manifests as fatalism — the belief that politics happens to you, not through you.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              Black Lives Matter, #MeToo, and climate strikes represent high political consciousness movements where previously marginalized groups developed critical understanding of structural power. Contrast: pre-revolutionary Russia, where peasant political consciousness was largely parochial until 1917 mobilization. Political crises (economic crashes, oppression) reliably raise political consciousness — "nothing politicizes like a grievance."
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan</div>
+              The January 2022 protests marked a significant rise in political consciousness among Kazakhstani youth — from personal economic grievance to systemic political demands ("Shal ket!" / "Old man, go!"). Social media played a key role in this conscientization process. Post-protest crackdown has dampened expression but likely not underlying consciousness development.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Can social media raise political consciousness, or does it produce "slacktivism" that substitutes for real political engagement?
+              </div>
+              <div class="question-a">Both effects are documented. Social media lowers the cost of political expression (awareness + outrage) without necessarily building capacity for sustained collective action. "Slacktivism" (liking, sharing, signing petitions) may provide psychological satisfaction that reduces motivation for harder engagement. But social media also facilitates genuine organization (Arab Spring coordination, BLM rapid mobilization, Kazakhstan's 2022 protest coordination via Telegram). The key variable is whether online engagement translates into offline organization and political learning — which requires civic infrastructure that social media alone cannot provide.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                Is "false consciousness" a paternalistic concept that denies agency to ordinary people?
+              </div>
+              <div class="question-a">This is a fundamental tension in Marxist theory. Critics (including feminist and postcolonial scholars) argue "false consciousness" implies that the theorist knows working-class interests better than workers themselves — a form of intellectual arrogance. Preference-adaptive theories (Elster's "sour grapes") try to preserve the insight without paternalism: people adapt their preferences to constrained choices, then mistake adapted preferences for authentic ones. The contemporary compromise: acknowledge structural constraints on preference formation without claiming to know the "true" interests any group should have. People can be simultaneously constrained AND agents.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                What is the relationship between economic inequality and political consciousness?
+              </div>
+              <div class="question-a">High inequality paradoxically often suppresses rather than raises political consciousness of disadvantaged groups. Mechanisms: economic insecurity increases focus on immediate survival over political engagement; unequal media ownership shapes political consciousness in elite-friendly directions; high inequality reduces external efficacy (why participate if the system is rigged for the rich?). Paradoxically, rapid inequality reduction (as in post-war welfare states) raised working-class consciousness and demands. This suggests that moderate improvements in material conditions — enough to free cognitive resources for political engagement — may raise consciousness more than extreme poverty, which produces political resignation.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>Consciousness Ladder: <strong>Parochial unawareness → Political awareness → Class/group consciousness → Critical consciousness → Collective action</strong>. Key figures: <strong>Marx</strong> (false/class consciousness), <strong>Freire</strong> (conscientization through dialogue), <strong>Gramsci</strong> (hegemony suppresses consciousness). KZ: January 2022 = leap in political consciousness for youth cohort.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Gayatri Spivak's concept of the <strong>"subaltern"</strong> adds a crucial postcolonial dimension to political consciousness theory: some groups are so thoroughly excluded from political discourse that they cannot even speak in ways the dominant system recognizes as political. Their consciousness exists but cannot be expressed through available political languages. This applies powerfully to Kazakhstan's rural poor, ethnic minorities, and undocumented migrants — groups whose grievances are real but who lack the cultural and discursive resources to translate them into politically legible demands. The implication: <strong>building political consciousness requires not just education, but creating new political languages and institutional spaces where subaltern voices can be heard.</strong></p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 7 -->
+    <article class="topic-block" id="topic-7">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">07</span>
+          <span class="topic-emoji">⚠️</span>
+          <span class="topic-title">Chauvinism in Kazakhstan: Challenges & Recommendations</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box"><strong>Chauvinism</strong> is an extreme, aggressive form of nationalism that asserts the superiority of one's group — typically ethnic, national, or gender — over others, often combined with hostility toward outgroups. In Kazakhstan's context, Kazakh chauvinism refers to ethnic nationalist sentiment that privileges ethnic Kazakhs over other ethnic groups (Russians, Ukrainians, Uyghurs, Koreans, Uzbeks) who comprise approximately 30% of the population.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Ethnic nationalism</span>
+            <span class="concept-pill"><span class="dot"></span>Titular nation</span>
+            <span class="concept-pill"><span class="dot"></span>Kazakhstanization</span>
+            <span class="concept-pill"><span class="dot"></span>Language politics</span>
+            <span class="concept-pill"><span class="dot"></span>Oralmans (diaspora returnees)</span>
+            <span class="concept-pill"><span class="dot"></span>Inter-ethnic tensions</span>
+            <span class="concept-pill"><span class="dot"></span>Zhuz system (tribal)</span>
+            <span class="concept-pill"><span class="dot"></span>Civic vs. ethnic nation</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            Kazakhstan's chauvinism challenge is structurally unique: it operates in a post-Soviet multi-ethnic state where the <span class="keyword" title="The ethnically Kazakh population, now ~68%">titular nation</span> is simultaneously reasserting historical identity AND managing a large Slavic and other minority population.<br><br>
+            <strong>Manifestations:</strong><br>
+            • Language discrimination against Russian-speaking citizens<br>
+            • Preferential hiring for ethnic Kazakhs in government<br>
+            • Social media <em>"shala-Kazakh"</em> shaming (Kazakhs who don't speak Kazakh)<br>
+            • Hostility toward Oralman (ethnic Kazakh diaspora returnees) ironically from some ethnic Kazakhs who see them as culturally foreign<br>
+            • Online nationalist communities ("Ultys") promoting ethnic exclusivism<br><br>
+            <strong>Structural drivers:</strong> Historical trauma (Holodomor/Asharshylyk, Russian Imperial conquest, Soviet suppression of Kazakh culture), rapid demographic shift (Kazakhs went from 40% in 1991 to ~68% now), and competitive nation-building dynamics.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples & Recommendations</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global Parallels</div>
+              Hungary's Orbán uses ethnic Hungarian nationalism to marginalize Roma and migrants. Baltic states (Estonia, Latvia) navigated similar post-Soviet ethnic Russian minority tensions — with mixed success. Malaysia's "Bumiputera" policy (privileging ethnic Malays) shows how affirmative ethnic policy can escalate chauvinistic logic. Singapore's CMIO system manages multiethnic tensions through institutionalized power-sharing.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Recommendations</div>
+              1. Strengthen <strong>civic Kazakhstani identity</strong> that includes all citizens regardless of ethnicity. 2. Language policy nuance: incentivize Kazakh learning without punishing Russian use. 3. <strong>Anti-discrimination mechanisms</strong> with enforcement. 4. Intercultural education in schools. 5. Inclusive historical narratives acknowledging multi-ethnic contributions to Kazakhstan's development. 6. Monitoring and regulating online hate speech without suppressing political debate.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Is there a tension between legitimate Kazakh cultural revival and chauvinism? Where does the line fall?
+              </div>
+              <div class="question-a">Absolutely — this is one of Kazakhstan's most contested normative debates. Legitimate cultural revival: promoting Kazakh language, reviving traditions, memorializing historical trauma (Asharshylyk), empowering historically marginalized groups. This becomes chauvinism when it: denies rights or dignity to other ethnic groups, treats non-Kazakh citizens as second-class, or frames ethnic exclusivity as the basis for political membership. The line is between "empowerment of historically marginalized majority" and "domination of ethnic minorities" — a line that requires constant democratic deliberation and robust minority rights protections to maintain.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                How does Kazakhstan's language policy (shift to Kazakh/Latin script) both express and potentially fuel chauvinist tendencies?
+              </div>
+              <div class="question-a">Language policy is simultaneously cultural decolonization (restoring Kazakh after Soviet Russification) and a site of chauvinist exclusion. Mandatory Kazakh in state institutions disadvantages Russian-speakers who dominate in urban professional spheres. The script change (Cyrillic to Latin) severs connection to Russian-language heritage while creating new cultural boundaries. Crucially: speed and implementation matter more than direction. Rapid, coercive language shifts generate inter-ethnic resentment; gradual, incentive-based transitions with guaranteed rights for Russian-speakers can achieve cultural goals without fueling chauvinism.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                Can Kazakhstan build a strong Kazakhstani national identity that is civic rather than ethnic — and what would be required?
+              </div>
+              <div class="question-a">This is the central nation-building challenge. Civic nationalism requires: (1) equal rights and dignity for all citizens regardless of ethnicity, (2) shared political institutions that all groups feel represented by, (3) common civic narratives that include all groups' contributions and suffering, (4) economic opportunity distributed across ethnic lines. Kazakhstan has partial successes: Assembly of Peoples of Kazakhstan as an institutional symbol. But ethnic Kazakh dominance in state structures, language barriers for Russian-speakers, and online chauvinism suggest civic nationalism remains aspirational rather than achieved. The key variable: whether elites commit to genuine power-sharing or use civic rhetoric to mask ethnic preferences.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>Chauvinism = <strong>aggressive group supremacism</strong>. KZ context: titular Kazakh ethnicity (~68%) asserting against 130+ other groups. Key tensions: <strong>language policy</strong> (Kazakh/Latin vs. Russian), <strong>hiring discrimination</strong>, <strong>online nationalism</strong>. Historical driver: Soviet suppression of Kazakh culture + Asharshylyk (1930s famine) trauma. Solution: <strong>civic Kazakhstani identity</strong> + minority rights protections.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Benedict Anderson's concept of <strong>"imagined communities"</strong> helps explain KZ chauvinism's paradoxes. Nations are imagined because most members will never meet, yet feel deep horizontal comradeship. Kazakhstan is simultaneously constructing its imagined community from scratch (post-Soviet) while managing the legacy of Soviet "affirmative action empire" that created ethnically-defined administrative units. The chauvinist impulse is in part a response to the <strong>anxiety of imagining</strong> — an attempt to define the national community's boundaries firmly in a context of profound uncertainty about what "Kazakhstani" means. Counter-chauvinism strategy therefore requires not just rights protection but active <strong>narrative construction</strong> of an inclusive imagined community.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 8 -->
+    <article class="topic-block" id="topic-8">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">08</span>
+          <span class="topic-emoji">🚨</span>
+          <span class="topic-title">Xenophobic Feelings in Modern Kazakhstan</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box"><strong>Xenophobia</strong> is fear, hatred, or prejudice toward people perceived as foreign or different — including ethnic minorities, migrants, and cultural "others." In Kazakhstan, xenophobia manifests in tensions with ethnic minorities (Russians, Uyghurs, Dungans, Meskhetian Turks) and, increasingly, with labor migrants from Central Asian neighbors and Chinese workers in KZ-China joint ventures.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Xenophobia vs. racism</span>
+            <span class="concept-pill"><span class="dot"></span>Ethnic violence</span>
+            <span class="concept-pill"><span class="dot"></span>Sinophobia</span>
+            <span class="concept-pill"><span class="dot"></span>Labor migration</span>
+            <span class="concept-pill"><span class="dot"></span>Anti-Chinese sentiment</span>
+            <span class="concept-pill"><span class="dot"></span>Scapegoating</span>
+            <span class="concept-pill"><span class="dot"></span>Contact hypothesis</span>
+            <span class="concept-pill"><span class="dot"></span>Interethnic conflict</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            Kazakhstan has experienced multiple inter-ethnic incidents: the 2010 Maikain violence (Kazakh-Uyghur tensions), 2020 Masanchi massacre (Kazakh-Dungan clashes, 10+ dead), and ongoing anti-Chinese sentiment linked to China's Xinjiang policies and large-scale Chinese investment in Kazakhstan.<br><br>
+            <strong>Drivers of xenophobia in KZ:</strong><br>
+            1. <strong>Economic competition</strong> — perceptions that migrants and Chinese companies take jobs and land<br>
+            2. <strong>Geopolitical anxiety</strong> — China's growing economic presence threatens sovereignty perceptions<br>
+            3. <strong>Information environment</strong> — social media amplifies inter-ethnic incidents and conspiracy theories<br>
+            4. <strong>Historical grievances</strong> — Kazakh-Dungan tensions in Jambyl region have deep roots<br>
+            5. <strong>State ambivalence</strong> — government needs Chinese investment while managing popular anti-Chinese sentiment<br><br>
+            The <span class="keyword" title="Allport's theory: equal-status contact reduces prejudice">contact hypothesis</span> suggests that inter-ethnic prejudice decreases with positive, equal-status contact — but in KZ, contact often occurs in unequal, competitive economic conditions.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              Anti-Chinese sentiment is rising across Central Asia and Africa where Chinese Belt and Road investment operates. Germany's post-2015 refugee crisis generated xenophobia that fueled AfD's rise. Japan's treatment of Zainichi Koreans, and Western European treatment of Muslim minorities, show how economic uncertainty and cultural anxiety combine to produce xenophobia in otherwise stable societies.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan</div>
+              The 2020 Masanchi massacre (Dungan village attack) killed at least 10 and displaced thousands — triggered by a road altercation but rooted in land and resource competition. Anti-Chinese protests (2019: "China out of Kazakhstan") reflected fears about KZ-China industrial projects and Xinjiang's impact on Kazakhs in China. State response: arrests of Kazakh activists, not Chinese policy change.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Is Kazakhstan's anti-Chinese sentiment primarily driven by geopolitical concern about sovereignty, or economic resentment about unequal development?
+              </div>
+              <div class="question-a">Both interact in a mutually reinforcing dynamic. Geopolitically: Kazakhstan's proximity to Xinjiang and China's treatment of ethnic Kazakhs there creates genuine humanitarian concern that maps onto sovereignty anxiety. Economically: perceptions (partially accurate) that Chinese-KZ industrial agreements favor Chinese workers and companies over Kazakhstani citizens generate resentment. These frames are amplified by Russian-language media (which has geopolitical interests in fomenting anti-Chinese feeling) and Kazakh nationalist media. The government's challenge: managing genuine popular concerns about Chinese influence without provoking Beijing, on whom KZ is economically dependent.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                What distinguishes legitimate criticism of government policies (e.g., Chinese investment terms) from xenophobia?
+              </div>
+              <div class="question-a">This distinction is crucial for democratic discourse. Legitimate criticism targets: specific policy outcomes (contractual terms, environmental standards, labor rights), institutional decisions (transparency in procurement), and state actors (government officials who sign unfavorable agreements). Xenophobia targets: ethnic or national groups as inherently threatening, uses collective blame ("all Chinese"), dehumanizes, and calls for exclusion based on identity rather than policy change. The practical test: does the critique have specific policy remedies that treat individuals as persons, or does it rely on ethnic categorization and collective stigma? Maintaining this distinction is essential for Kazakhstan to process genuine economic grievances without fueling ethnic violence.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                How should Kazakhstan's government balance popular anti-Chinese sentiment with its economic dependence on Chinese investment?
+              </div>
+              <div class="question-a">This is a genuine governance dilemma requiring multi-level strategy: (1) Increase transparency in KZ-China agreements so citizens can evaluate actual rather than rumored terms; (2) Enforce labor standards equally for all employers, including Chinese companies; (3) Create genuine consultation mechanisms where affected communities participate in investment decisions; (4) Distinguish in public communication between Chinese government policies (which can be criticized) and ethnic Chinese individuals/workers; (5) Diversify economic partnerships to reduce dependency vulnerability. The fundamental problem: legitimacy requires accountability, but accountability to popular anti-Chinese sentiment may undermine the economic agreements on which government legitimacy also depends — a genuine dual-legitimacy trap.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>KZ Xenophobia targets: <strong>ethnic Russians</strong> (Russophone tensions), <strong>Dungans/Uyghurs</strong> (border minority tensions), <strong>Chinese workers</strong> (BRI investment resentment). Key incidents: <strong>Masanchi 2020</strong> (Dungan massacre), <strong>anti-China protests 2019</strong>. Root causes: economic competition + geopolitical anxiety + social media amplification. Allport's Contact Hypothesis: equal-status contact reduces prejudice — but KZ contact is often unequal.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Sociologist <strong>Zygmunt Bauman's</strong> concept of the <strong>"stranger"</strong> — neither friend nor enemy but profoundly unsettling precisely because of categorical ambiguity — captures Kazakhstan's xenophobia dynamics well. The ethnic Chinese worker, the Dungan neighbor, the Russian colleague all occupy structurally ambiguous positions in Kazakhstan's reimagined national community. They are neither full insiders nor clear outsiders, creating the psychological discomfort that generates xenophobic resolution. Critically, <strong>xenophobia increases not when outgroups are most alien but when they are most similar and most proximate</strong> — it is closeness without full inclusion that generates the greatest anxiety. This implies that formal inclusion (citizenship, rights) must be accompanied by genuine cultural recognition to prevent xenophobic backlash.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 9 -->
+    <article class="topic-block" id="topic-9">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">09</span>
+          <span class="topic-emoji">🇰🇿</span>
+          <span class="topic-title">Political Culture in Independent Kazakhstan Across Generations</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box">Independent Kazakhstan (post-1991) has produced distinct generational cohorts with different political cultures shaped by radically different socialization experiences: Soviet-era paternalism, the turbulent 1990s transition, the oil-boom 2000s, and the digital-protest 2010s–2020s. Each cohort holds different attitudes toward the state, authority, democracy, and collective action.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Generational cohort theory</span>
+            <span class="concept-pill"><span class="dot"></span>Soviet political culture legacy</span>
+            <span class="concept-pill"><span class="dot"></span>Transitional generation</span>
+            <span class="concept-pill"><span class="dot"></span>Digital native politics</span>
+            <span class="concept-pill"><span class="dot"></span>Paternalism</span>
+            <span class="concept-pill"><span class="dot"></span>Political apathy vs. activism</span>
+            <span class="concept-pill"><span class="dot"></span>Nazarbayev-era legitimation</span>
+            <span class="concept-pill"><span class="dot"></span>New Kazakhstan</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            <strong>Three Major Generational Cohorts:</strong><br><br>
+            🏛 <strong>Soviet Generation (born pre-1965):</strong> Fully socialized under Soviet system. Political culture: high statism (expect state to provide), low political efficacy, nostalgia for stability and guaranteed employment. Authoritarian tendencies — prefer strong leaders to institutional competition. Trust legacy: more trust in state institutions (even if critical), less trust in market and civil society.<br><br>
+            🔄 <strong>Transition Generation (born 1965–1985):</strong> Experienced Soviet collapse in formative years. Dual political culture: Soviet habits + exposure to new liberal/nationalist discourse. Economically entrepreneurial but politically cautious. Experienced economic insecurity of 1990s — creates both flexibility and risk aversion. Mixed efficacy: capable of adaptation but uncertain about political agency.<br><br>
+            📱 <strong>Independence/Digital Generation (born 1985–2005):</strong> Never experienced Soviet system as adults. Politically socialized through: Nazarbayev's stable developmentalism, access to global internet and culture, rising education levels, and increasingly — political protests (2019 elections, 2022 Qantar). Higher political efficacy, lower tolerance for authoritarianism, higher civic demands. But also: political apathy from cynicism about real change possibility.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global Parallels</div>
+              Post-communist Poland shows similar generational splits: older Poles nostalgic for communist security vs. younger Poles embracing EU integration. South Korea's "386 generation" (protest generation of 1980s) vs. digital youth show how economic success creates new political demands. Chile's student movements (2011, 2019) demonstrate how education generation creates new political consciousness that breaks with parents' political culture.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Specific Manifestations</div>
+              Soviet generation: supported Nazarbayev's stability narrative; opposed January protests. Transition generation: split — some supported protest demands, many prioritized stability. Digital youth: drove January protests, social media activism; created new political vocabulary ("Zhas Qazaq" youth nationalism, civic demands). Key tension: government's "New Kazakhstan" reform rhetoric attempts to co-opt youth political culture while limiting structural change.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Is Kazakhstan's younger generation genuinely developing democratic political culture, or are they adopting the forms of protest without the deep civic values democracy requires?
+              </div>
+              <div class="question-a">This is a genuine empirical question. Evidence for genuine democratization: sustained protest despite repression, sophisticated social media political discourse, demands for institutional reform not just leader change, emergence of civil society organizations. Evidence for superficial adoption: protest often triggered by economic grievances rather than principled democratic commitment, low party affiliation, limited community organizing beyond digital platforms, acceptance of ethno-nationalist frames that contradict liberal democratic values. Likely answer: genuine democratic value shift is occurring BUT it coexists with illiberal, nationalist, and pragmatic-economic motivations. The mix will determine whether KZ democratic transition, if it happens, produces liberal or illiberal democracy.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                How has the Nazarbayev era shaped political culture in ways that will persist even as a new generation emerges?
+              </div>
+              <div class="question-a">The Nazarbayev era created persistent structural features: (1) Personalist political culture — citizens relate to politics through individual leaders, not institutions; (2) Performance legitimacy expectations — government must deliver economic goods to maintain support, regardless of procedural democracy; (3) Managed pluralism habits — civil society operates within state-tolerated boundaries; (4) Anti-political protest norms — political dissent was associated with instability and economic loss for 30 years. These patterns persist because they're institutionally embedded, not just attitudinal. Even the digital generation operates within them — their protests demand change within, not overthrow of, the system. This is Nazarbayev's most durable political legacy.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                What role does the Kazakh language play in shaping generational political identity — and does it create political divisions?
+              </div>
+              <div class="question-a">Language is one of the most significant generational political dividers in Kazakhstan. The Soviet generation is predominantly Russian-speaking (or bilingual); the younger generation has higher Kazakh proficiency, especially in rural areas. This creates a language-based political culture division: Kazakh-speaking youth tend toward stronger Kazakh ethnic nationalism; Russian-speaking urban youth toward more liberal, cosmopolitan political values. The government's language policy accelerates this divide. Dangerously, it can create a political culture where linguistic community predicts ideological community — fragmenting rather than unifying the "Kazakhstani" civic political culture the state officially promotes.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>3 KZ Generations: <strong>Soviet</strong> (statist/paternalist) → <strong>Transition</strong> (dual/adaptive) → <strong>Digital</strong> (civic demanding). Key political culture features: Soviet legacy = <strong>personalism + performance legitimacy</strong>. Digital youth: higher efficacy, lower deference, but also: nationalism + cynicism. January 2022 = <strong>digital generation's political coming-of-age</strong>.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Karl Mannheim's <strong>"problem of generations"</strong> predicts that cohorts sharing formative experiences develop distinct "generational styles" that persist throughout life — but these only become politically significant when the new generation has a distinct "generational unit" (organized political expression of its style). Kazakhstan's digital generation has the shared formative experience but lacks a coherent generational unit — fragmented across nationalist, liberal, feminist, and apolitical sub-groups. The key political science question for Kazakhstan is whether this generation will <strong>consolidate into a coherent political force</strong> or remain fragmented — as the former Soviet nomenklatura consolidated post-1991 to capture the transition process. History suggests that in political transitions, <strong>organizational capacity matters more than mass sentiment</strong>.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 10 -->
+    <article class="topic-block" id="topic-10">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">10</span>
+          <span class="topic-emoji">🏛️</span>
+          <span class="topic-title">Political Ideologies in Kazakhstani Society</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box">Kazakhstan's ideological landscape is dominated by a <strong>hybrid state ideology</strong> combining: developmentalist authoritarianism, Kazakh ethnic nationalism, selective Islamic reference, and formal democratic institutions. Civil society hosts competing ideological currents — civic nationalism, social liberalism, Islamism, Russian-world conservatism — operating within limits set by the ruling Nur Otan (now Amanat) party's ideological framework.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Developmentalism</span>
+            <span class="concept-pill"><span class="dot"></span>Sovereign democracy</span>
+            <span class="concept-pill"><span class="dot"></span>Kazakhstanism</span>
+            <span class="concept-pill"><span class="dot"></span>Amanat party</span>
+            <span class="concept-pill"><span class="dot"></span>Opposition parties</span>
+            <span class="concept-pill"><span class="dot"></span>Islamism risk</span>
+            <span class="concept-pill"><span class="dot"></span>Russian-world ideology</span>
+            <span class="concept-pill"><span class="dot"></span>Liberal civil society</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            <strong>The Dominant State Ideology:</strong> Under Nazarbayev and now Tokayev, the state's ideological framework combines: (1) <strong>Economic developmentalism</strong> — growth and modernization as primary goals, justifying political constraints; (2) <strong>Civic-ethnic Kazakh nationalism</strong> — "Kazakhstanism" as inclusive but Kazakh-centered identity; (3) <strong>Selective secularism</strong> — Islam recognized as cultural heritage but Islamism suppressed; (4) <strong>Multi-vector sovereignty</strong> — independence from both Russia and Western ideological pressure.<br><br>
+            <strong>Alternative Ideological Currents:</strong><br>
+            🟢 <strong>Liberal/Civil society:</strong> NGOs, human rights activists, independent media (heavily constrained post-2022)<br>
+            🟠 <strong>Kazakh nationalism:</strong> Ethnic-first politics, language maximalism, anti-Russian and anti-Chinese sentiment<br>
+            🔵 <strong>Social democratic tendencies:</strong> Labor rights, inequality critique — suppressed but present<br>
+            🕌 <strong>Political Islam:</strong> Monitored carefully; traditional Hanafi Islam vs. Salafi/Wahhabi influences<br>
+            🇷🇺 <strong>Pro-Russian conservatism:</strong> Among Russian-speaking minority; geopolitically complicated post-Ukraine 2022
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Comparative</div>
+              Kazakhstan's ideological hybrid resembles Singapore's PAP model (developmental authoritarianism + managed pluralism), China's CCP model (nationalism + developmentalism + party supremacy), and Turkey's AKP model (nationalism + Islam + managed democracy). The closest ideological family: "competitive authoritarian" regimes that use formal democratic institutions while limiting genuine competition (Levitsky & Way).
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Specific Features</div>
+              "Ruhani Zhangyru" (Spiritual Revival, 2017): Nazarbayev's cultural ideology program promoting modernized Kazakh identity. Post-2022: Tokayev's "New Kazakhstan" reforms as ideological rebranding — more social liberalism signals, electoral system changes (re-introducing majoritarian seats), but continued restrictions on political competition. Ideology functions as <strong>legitimation strategy</strong>, not sincere values commitment.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Is Kazakhstan's dominant ideology a genuine ideological project or primarily an elite legitimation strategy with no deep social roots?
+              </div>
+              <div class="question-a">Both elements coexist in complex ways. Elite instrumentalism is clear: Nazarbayev's cult of personality, Kazakhstanism as personal legitimation, changing party names (Nur Otan → Amanat) to distance from scandal. But this doesn't mean the ideology has no social roots: Kazakh nationalism genuinely resonates with significant segments of the population; developmental promises reflected real economic achievements (poverty reduction, infrastructure); sovereign multi-vectorism aligns with genuine popular desire for independence from both Russian and Western pressure. The test: does the ideology survive elite self-interest? Evidence suggests partial yes — nationalist and developmentalist elements have social autonomy from their elite sponsors.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                How has Russia's invasion of Ukraine in 2022 affected ideological alignments within Kazakhstan?
+              </div>
+              <div class="question-a">The Ukraine war created unprecedented ideological stress-testing in Kazakhstan: (1) Pro-Russian ideology became geopolitically untenable — Kazakhstan officially condemned Russian aggression and refused to recognize occupied territories; (2) Kazakh nationalism gained legitimacy as protection against Russian irredentism (northern Kazakhstan's Russian-majority regions made Ukrainization fears concrete); (3) Western-oriented liberalism gained some openings as KZ sought to reduce Russia dependence; (4) Russian-speaking KZ citizens faced identity crisis — Russian cultural loyalty vs. Kazakhstani state loyalty. Overall: the war accelerated Kazakhstan's ideological de-Russification while not producing a clean liberal turn — instead reinforcing sovereign nationalism.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                Is political Islam a genuine ideological threat in Kazakhstan, or is its framing as such primarily a state security strategy?
+              </div>
+              <div class="question-a">Both elements are real. Genuine concern: Central Asia (particularly Fergana Valley) has experienced Islamist radicalization; Kazakh citizens joined ISIS in Syria; Salafi/Wahhabi networks operate in southern Kazakhstan. Government response: banning religious political parties, monitoring mosques, countering extremism programs. Securitization concern: "Islamist threat" framing has been used to suppress non-extremist Muslim civil society, independent religious discourse, and sometimes minority religious practice. The danger is that security over-response — treating all independent religiosity as political — can generate the radicalization it aims to prevent (relative deprivation theory applied to religious suppression). Nuanced policy requires distinguishing political violence from religious expression.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>KZ dominant ideology = <strong>Developmentalism + Kazakh nationalism + Selective secularism + Multi-vector sovereignty</strong>. Competing currents: civic liberalism (suppressed), ethnic nationalism (channeled), Islamism (monitored), pro-Russian conservatism (geopolitically awkward post-2022). Key concept: <strong>competitive authoritarianism</strong> — uses democratic forms to limit genuine competition. Post-Ukraine: <strong>accelerated de-Russification</strong> ideologically.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Steven Levitsky and Lucan Way's framework of <strong>"competitive authoritarianism"</strong> provides the most analytically precise categorization of Kazakhstan's political system — a regime that uses formal democratic institutions (elections, parliament, parties) not as genuine mechanisms of accountability but as legitimation performances that provide plausible deniability to international observers while limiting real political competition. What makes Kazakhstan particularly interesting is that <strong>competitive authoritarian regimes can evolve in both directions</strong>: toward democratization (as with several post-Soviet cases) or toward full consolidation (as with Russia, Belarus). The January 2022 events and subsequent Tokayev reforms suggest Kazakhstan is at a genuine <strong>critical juncture</strong> — the direction will depend on whether reform signals reflect genuine elite-level ideology shift or are purely strategic responses to protest pressure.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- TOPIC 11 -->
+    <article class="topic-block" id="topic-11">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <div class="topic-header-left">
+          <span class="topic-num">11</span>
+          <span class="topic-emoji">♀️</span>
+          <span class="topic-title">Gender Representation in the Political Sphere in Kazakhstan</span>
+        </div>
+        <span class="topic-chevron">⌄</span>
+      </div>
+      <div class="topic-body">
+
+        <div class="subsection">
+          <div class="subsection-title">📖 Definition</div>
+          <div class="definition-box"><strong>Gender representation</strong> in politics refers to the proportional presence and substantive participation of women and gender minorities in political institutions and decision-making processes. Kazakhstan has introduced formal gender quotas (30% women in party lists since 2021) but faces significant structural and cultural barriers to genuine gender equality in political power — with women underrepresented in executive positions and informal political networks.</div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🔑 Key Concepts</div>
+          <div class="key-concepts">
+            <span class="concept-pill"><span class="dot"></span>Gender quota (30%)</span>
+            <span class="concept-pill"><span class="dot"></span>Descriptive representation</span>
+            <span class="concept-pill"><span class="dot"></span>Substantive representation</span>
+            <span class="concept-pill"><span class="dot"></span>Symbolic representation</span>
+            <span class="concept-pill"><span class="dot"></span>Glass ceiling</span>
+            <span class="concept-pill"><span class="dot"></span>Patriarchal norms</span>
+            <span class="concept-pill"><span class="dot"></span>Women's political socialization</span>
+            <span class="concept-pill"><span class="dot"></span>Intersectionality</span>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">📝 Deep Explanation <button class="show-toggle" onclick="toggleHide(this)">👁 Hide</button></div>
+          <div class="explanation-text hideable">
+            The political science literature distinguishes three types of representation for women:<br><br>
+            1. <strong>Descriptive</strong> — numbers: how many women hold political office? (KZ Parliament: ~27% women, 2023)<br>
+            2. <strong>Substantive</strong> — policy outcomes: do women politicians advance women's interests? (in KZ, significant constraints due to party discipline)<br>
+            3. <strong>Symbolic</strong> — role models: does women's presence change political norms and inspire others?<br><br>
+            <strong>Kazakhstan's gender gap in politics:</strong><br>
+            • Parliament: ~27% women (quota-driven, but mostly in lower-priority positions)<br>
+            • Government ministers: historically ~10–15%<br>
+            • Presidential candidates: none competitive<br>
+            • Akims (regional governors): very few women<br>
+            • Party leadership: male-dominated<br><br>
+            <strong>Cultural barriers:</strong> Traditional Kazakh gender norms (emphasizing women's domestic roles), patriarchal family structures, "male breadwinner" economic models in rural areas, and informal "mahalle" (neighborhood) political cultures that exclude women from decision-making circles. Even educated urban women face "second shift" constraints reducing political engagement time.
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🌍 Examples</div>
+          <div class="examples-grid">
+            <div class="example-card">
+              <div class="ex-label ex-global">🌐 Global</div>
+              Rwanda leads globally (~60% women in parliament — post-genocide reconstruction deliberately included women). Nordic countries: ~45% through combination of quotas and culture change. Women leaders in democracies (Merkel, Ardern, Suu Kyi) show varied paths. Research (Chattopadhyay & Duflo) on Indian village councils: women leaders prioritize different goods (water, health) demonstrating substantive representation effects — even when elected through quotas.
+            </div>
+            <div class="example-card">
+              <div class="ex-label ex-kz">🇰🇿 Kazakhstan Specific</div>
+              2021 constitutional amendments mandated 30% gender quota in party lists. First women mayors in major cities (Almaty had a female acting mayor briefly). But: most female politicians remain in "soft power" portfolios (health, education, social welfare). Feminist civil society organizations (e.g., NeMolchi.kz against domestic violence) face state pressure. Domestic violence remained a code violation, not criminal offense until 2024 — reflecting political culture on gender.
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">❓ Discussion Questions</div>
+          <div class="questions-list">
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q1</span>
+                Are gender quotas an effective and legitimate mechanism for increasing women's political representation — or do they undermine meritocracy and substantive representation?
+              </div>
+              <div class="question-a">The meritocracy objection assumes a currently meritocratic system — but structural discrimination (hiring bias, "old boys' networks," "second shift" burdens) means the absence of quotas already produces non-meritocratic outcomes that favor men. Quotas correct a pre-existing discrimination, not introduce new one. Effectiveness evidence is strong: quotas rapidly increase descriptive representation. Substantive representation is more complex: quota women sometimes face "tokenism" constraints or serve as showcase without real power. Critical question: are quotas at the party list level (as in KZ) sufficient, or are executive position quotas needed to penetrate real power centers? KZ evidence: party list quotas increased numbers but haven't shifted executive power.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q2</span>
+                How do traditional Kazakh gender norms interact with women's political ambitions — and are these norms changing?
+              </div>
+              <div class="question-a">Traditional Kazakh norms position women as family-centered (ұя сақтаушы — "nest keeper") while men occupy public/political roles. These norms are mediated by class, region, and generation: urban educated women have much greater political ambition and less norm constraint; rural women face much stronger patriarchal pressures. Significant change is occurring: the feminist wave (globally accelerated post-#MeToo) has reached Kazakhstan's digital generation; the NeMolchi movement on domestic violence represents unprecedented political mobilization by women. But change is uneven and contested — backlash from conservative nationalist segments specifically frames feminism as Western cultural imperialism threatening Kazakh family values. This creates a "double bind" for Kazakh feminist politicians.</div>
+            </div>
+            <div class="question-item">
+              <div class="question-q" onclick="toggleQ(this)">
+                <span class="q-num">Q3</span>
+                Does gender representation in politics produce substantively different policy outcomes — or is it primarily about fairness and symbolic inclusion?
+              </div>
+              <div class="question-a">Research strongly suggests substantive differences: Chattopadhyay and Duflo's landmark Indian study shows women leaders invested differently (more in water, roads to health facilities). Cross-national studies show higher women's representation correlates with stronger child welfare, health, and anti-corruption policies. Mechanisms: different policy priorities (shaped by different lived experiences), constituency pressure from women voters who supported women candidates, and changing political culture norms that make gender-sensitive policy more politically viable. However: these effects are strongest when women have genuine power, not just ornamental presence. Kazakhstan's quota-placed women may have limited substantive impact if they lack real decision-making authority and operate under strong party discipline. Descriptive representation is necessary but not sufficient for substantive change.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection flashcard-section">
+          <button class="flashcard-toggle" onclick="toggleFlashcards(this)">🃏 Show Flashcards</button>
+          <div class="flashcards">
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">What are the three types of political representation for women?</div><div class="fc-answer">1) Descriptive — how many women hold office; 2) Substantive — do they advance women's interests in policy; 3) Symbolic — do they serve as role models and change political culture norms.</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">What is Kazakhstan's gender quota percentage and when was it introduced?</div><div class="fc-answer">30% women in party candidate lists, introduced through 2021 constitutional amendments. Despite this, executive positions remain male-dominated.</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+            <div class="flashcard" onclick="flipCard(this)">
+              <div style="width:100%"><div class="fc-question">Which country leads globally in women's parliamentary representation and why?</div><div class="fc-answer">Rwanda (~60%), achieved through deliberate post-genocide constitutional design that mandated gender equity in reconstruction institutions — showing that rapid change is possible with political will and structural design.</div></div>
+              <span class="fc-hint">tap to reveal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">💡 Quick Memory Block</div>
+          <div class="memory-block">
+            <p>3 Representation Types: <strong>Descriptive</strong> (numbers) + <strong>Substantive</strong> (policy impact) + <strong>Symbolic</strong> (role models). KZ: <strong>30% quota</strong> (2021) → improved descriptive but limited substantive. Glass ceiling persists at executive level. Cultural barriers: traditional gender norms + "second shift" burden + patriarchal networks. Global leader: <strong>Rwanda ~60%</strong>. Key researcher: <strong>Chattopadhyay & Duflo</strong> (India village councils study).</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">🎓 Advanced Insight</div>
+          <div class="advanced-box">
+            <p>Kimberlé Crenshaw's <strong>intersectionality</strong> framework reveals that gender representation in Kazakhstan cannot be analyzed in isolation from ethnicity, class, and region. A rural ethnic Kazakh woman, an urban Russian-speaking woman, and an ethnic minority woman face <strong>compounded and distinct structural barriers</strong> to political participation — yet gender quota policies typically treat "women" as a homogeneous category. This intersectional blind spot means that quotas may primarily benefit relatively privileged urban Kazakh women while leaving rural and minority women politically excluded. <strong>Genuinely inclusive representation requires disaggregated data and targeted mechanisms</strong> — not just overall gender quotas, but attention to which women gain access and which remain doubly marginalized.</p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </div><!-- end topics -->
+
+</main>
+
+<button id="menu-btn" onclick="toggleSidebar()">☰</button>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrolled / total;
+    document.getElementById('progress-bar').style.transform = `scaleX(${progress})`;
+  });
+
+  // Active nav link
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('[id^="topic-"]');
+    const navLinks = document.querySelectorAll('.nav-link[href^="#topic-"]');
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = '#' + s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === current);
+    });
+  });
+
+  function toggleTopic(header) {
+    const block = header.closest('.topic-block');
+    block.classList.toggle('open');
+  }
+
+  function toggleQ(qEl) {
+    const item = qEl.closest('.question-item');
+    item.classList.toggle('open');
+  }
+
+  function toggleFlashcards(btn) {
+    const fc = btn.nextElementSibling;
+    fc.classList.toggle('visible');
+    btn.textContent = fc.classList.contains('visible') ? '🃏 Hide Flashcards' : '🃏 Show Flashcards';
+  }
+
+  function flipCard(card) {
+    card.classList.toggle('flipped');
+  }
+
+  function toggleHide(btn) {
+    const hideable = btn.closest('.subsection').querySelector('.hideable');
+    if (!hideable) return;
+    hideable.classList.toggle('hidden');
+    btn.textContent = hideable.classList.contains('hidden') ? '👁 Show' : '👁 Hide';
+  }
+
+  function toggleExam() {
+    document.body.classList.toggle('exam-mode');
+    const btn = document.getElementById('examBtn');
+    const active = document.body.classList.contains('exam-mode');
+    btn.textContent = active ? '📖 Exit Exam Mode' : '🎯 Exam Mode';
+    btn.classList.toggle('active', active);
+    if (active) {
+      // Open all topic blocks in exam mode
+      document.querySelectorAll('.topic-block').forEach(b => b.classList.add('open'));
+    }
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
